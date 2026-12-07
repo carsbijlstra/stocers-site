@@ -235,6 +235,8 @@ function wireForm(form, opts) {
         if (submit) submit.textContent = 'Sent';
         form.reset();
         try { localStorage.setItem('stocers_samples_seen', '1'); } catch (e) {}
+        // Studio 7 dec 2026: door naar een eigen bedankpagina, zodat Vercel Web Analytics elke aanvraag telt
+        if (opts.next) setTimeout(() => { window.location.href = opts.next; }, 1200);
       } else {
         throw new Error(json.message || 'submit_failed');
       }
@@ -247,6 +249,7 @@ function wireForm(form, opts) {
 
 function setupDealerForm() {
   wireForm(document.getElementById('dealer-form'), {
+    next: '/thank-you',
     success: 'Thank you. We will be in touch shortly.',
     error: 'Something went wrong. Please try again or email us directly.',
     payload: (data) => {
@@ -273,6 +276,7 @@ function setupDealerForm() {
 
 function setupSamplesForm() {
   wireForm(document.getElementById('samples-form'), {
+    next: '/thank-you-samples',
     success: 'Thank you. Your free samples are on the way.',
     error: 'Something went wrong. Please try again or email us directly.',
     payload: (data) => {
